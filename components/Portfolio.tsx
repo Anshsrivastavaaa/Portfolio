@@ -248,7 +248,10 @@ export default function Portfolio({ onClose, onOpenChat, onOpenProject }: Portfo
                 </div>
 
                 <section className="mb-8"><SectionHead>Education</SectionHead><p className="text-[13px] text-white/60 leading-relaxed">{profile.education}</p></section>
-                <a href="/files/resume.pdf" download="Ansh_Srivastava_Resume.pdf" className="inline-flex mb-8 px-4 py-2 rounded-lg bg-white/10 text-sm">Download resume</a>
+                <div className="flex flex-wrap gap-2 mb-8">
+                  <a href="/files/resume.pdf" className="px-4 py-2 rounded-lg bg-white/10 text-sm">View resume</a>
+                  <a href="/files/resume.pdf" download="Ansh_Srivastava_Resume.pdf" className="px-4 py-2 rounded-lg bg-white/10 text-sm">Download resume</a>
+                </div>
                 {/* ── Experience ── */}
                 <section id="experience" className="mb-8">
                     <SectionHead>Experience</SectionHead>

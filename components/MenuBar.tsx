@@ -46,7 +46,7 @@ export default function MenuBar({ onOpenPortfolio, onOpenContact }: MenuBarProps
         </button>
         <span className={styles.menuItem} onClick={onOpenPortfolio}>Projects</span>
         <span className={styles.menuItem} onClick={onOpenContact}>Contact</span>
-        <span className={styles.menuItem} onClick={() => window.open('/files/resume.pdf', '_blank')}>Resume</span>
+        <a className={styles.menuItem} href="/files/resume.pdf">Resume</a>
       </div>
       <div className={styles.right}>
         <span className={styles.icon}>

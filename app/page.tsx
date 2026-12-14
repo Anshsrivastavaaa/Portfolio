@@ -72,7 +72,7 @@ export default function Home() {
             </DraggableIcon>
           ))}
           <DraggableIcon>
-            <DesktopIcon label="Ansh Resume.pdf" iconPath="/images/pdf.png" onClick={() => window.open('/files/resume.pdf', '_blank')} />
+            <DesktopIcon label="Ansh Resume.pdf" iconPath="/images/pdf.png" href="/files/resume.pdf" />
           </DraggableIcon>
         </div>
 
@@ -177,7 +177,10 @@ const DraggableIcon = ({ children }: { children: React.ReactNode }) => {
       }}
     >
       <div ref={nodeRef} onClickCapture={event => {
-        if (dragged.current && event.detail > 0) event.stopPropagation();
+        if (dragged.current && event.detail > 0) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
       }}>
         {children}
       </div>
