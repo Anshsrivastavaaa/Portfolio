@@ -1,4 +1,6 @@
-the portfolio button on navigation bar is not workingThis is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ansh Srivastava’s Portfolio
+
+A desktop-style portfolio built with Next.js and TypeScript. Explore Ansh’s projects, view his résumé or ask the AI assistant about his work.
 
 ## Getting Started
 
