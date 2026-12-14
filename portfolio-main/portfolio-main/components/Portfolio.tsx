@@ -1,18 +1,8 @@
 'use client'
 import { useState } from "react";
-import { profile, projects } from "@/utils/profile";
+import { profile, projects, type Project } from "@/utils/profile";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
-
-interface Project {
-    id: number;
-    icon: string;
-    name: string;
-    description: string;
-    techs: string[];
-    github?: string;
-    live?: string;
-}
 
 interface Experience {
     company: string;
@@ -24,7 +14,6 @@ interface Experience {
 
 // ─── Data — edit this section ────────────────────────────────────────────────
 
-const PROJECTS: Project[] = projects;
 const EXPERIENCE: Experience[] = profile.experience;
 
 // ─── Sub-components ──────────────────────────────────────────────────────────
@@ -80,93 +69,30 @@ function SectionHead({ children }: { children: React.ReactNode }) {
 
 // ─── Project List (Stacked Vertically) ───────────────────────────────────────
 
-function ProjectList({ projects }: { projects: Project[] }) {
+function ProjectList({ onOpenProject }: { onOpenProject: (project: Project) => void }) {
     return (
         <div className="flex flex-col gap-3 mb-6">
-            {projects.map((project) => {
-                const projectUrl = project.live || project.github;
-                return (
-                    <div
-                        key={project.id}
-                        className="relative group bg-white/[0.03] border border-white/[0.05] rounded-[12px] p-4 overflow-hidden hover:bg-white/[0.06] hover:border-white/[0.12] transition-all cursor-pointer"
-                        style={{ boxShadow: "inset 0 1px 0 rgba(255,255,255,.18), 0 8px 30px rgba(0,0,0,.2)" }}
-                    >
-                        {/* Stretched clickable link covering the whole project card */}
-                        {projectUrl && (
-                            <a
-                                href={projectUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="absolute inset-0 z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 rounded-[12px]"
-                                aria-label={`Open ${project.name}`}
-                            />
-                        )}
-
-                        {/* Top row */}
-                        <div className="flex items-start justify-between mb-3">
-                            {/* App icon style */}
-                            <div className="w-[42px] h-[42px] rounded-[10px] bg-white/[0.08] border border-white/10 group-hover:border-white/20 flex items-center justify-center text-xl shrink-0 shadow-sm overflow-hidden transition-colors">
-                                {project.icon.startsWith('/') ? (
-                                    <img src={project.icon} alt={project.name} className="w-full h-full object-cover" />
-                                ) : (
-                                    project.icon
-                                )}
-                            </div>
-                            <div className="flex gap-1.5 relative z-20">
-                                {project.live && (
-                                    <span
-                                        className="text-[11px] font-medium flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-[#28C840]/10 border border-[#28C840]/20 text-[#28C840] group-hover:bg-[#28C840]/20 group-hover:border-[#28C840]/40 group-hover:shadow-[0_0_12px_rgba(40,200,64,0.4)] transition-all pointer-events-none"
-                                    >
-                                        <span className="w-1.5 h-1.5 rounded-full bg-[#28C840] shadow-[0_0_6px_#28C840] animate-pulse"></span>
-                                        Live
-                                    </span>
-                                )}
-                                {project.github && (
-                                    <a
-                                        href={project.github}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        onClick={(e) => e.stopPropagation()}
-                                        className="text-[11px] font-medium flex items-center gap-1 px-2.5 py-1 rounded-[6px] bg-white/[0.08] border border-white/[0.05] text-white/70 hover:bg-white/[0.15] hover:text-white transition-all shadow-sm"
-                                    >
-                                        <span className="text-[10px] opacity-70">⌘</span> GitHub
-                                    </a>
-                                )}
-                            </div>
-                        </div>
-
-                        {/* Name & desc */}
-                        <div className="flex items-center gap-1.5 mb-1">
-                            <h3 className="text-[14px] text-white/90 group-hover:text-white transition-colors" style={{ fontWeight: 600, letterSpacing: "-0.02em" }}>
-                                {project.name}
-                            </h3>
-                            <svg
-                                className="w-3.5 h-3.5 text-white/30 group-hover:text-white/80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                            >
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 17L17 7M17 7H7M17 7V17" />
-                            </svg>
-                        </div>
-                        <p className="text-[13px] text-white/50 leading-relaxed mb-3.5 group-hover:text-white/60 transition-colors" style={{ fontWeight: 450 }}>
-                            {project.description}
-                        </p>
-
-                        {/* Tech pills - macOS subtle style */}
-                        <div className="flex flex-wrap gap-1.5">
-                            {project.techs.map((t) => (
-                                <span
-                                    key={t}
-                                    className="text-[10px] font-medium px-2 py-0.5 rounded-[5px] bg-white/[0.05] border border-white/[0.03] text-white/50 group-hover:border-white/[0.08] transition-colors"
-                                >
-                                    {t}
-                                </span>
-                            ))}
-                        </div>
-                    </div>
-                );
-            })}
+            {projects.map(project => (
+                <button
+                    type="button"
+                    key={project.id}
+                    aria-haspopup="dialog"
+                    onClick={() => onOpenProject(project)}
+                    className="group flex flex-col gap-3 text-left bg-white/[0.03] border border-white/[0.08] rounded-xl p-4 hover:bg-white/[0.06] hover:border-white/20 transition-colors cursor-pointer"
+                >
+                    <span className="flex items-center gap-3">
+                        <span aria-hidden="true" className="grid size-11 place-items-center rounded-xl bg-white/[0.08] text-xl">{project.icon}</span>
+                        <span className="text-[15px] font-semibold text-white/90">{project.name}</span>
+                    </span>
+                    <span className="text-sm text-white/65 leading-relaxed">{project.description}</span>
+                    <span className="flex flex-wrap gap-1.5">
+                        {project.techs.map(tech => (
+                            <span key={tech} className="text-xs px-2 py-1 rounded-md bg-white/5 text-white/65">{tech}</span>
+                        ))}
+                    </span>
+                    <span className="text-sm font-medium text-sky-300 group-hover:underline">View details →</span>
+                </button>
+            ))}
         </div>
     );
 }
@@ -204,7 +130,13 @@ function ExpCard({ exp }: { exp: Experience }) {
 
 // ─── Root component ───────────────────────────────────────────────────────────
 
-export default function Portfolio({ onClose, onOpenChat }: { onClose?: () => void, onOpenChat?: () => void }) {
+interface PortfolioProps {
+    onClose?: () => void;
+    onOpenChat: () => void;
+    onOpenProject: (project: Project) => void;
+}
+
+export default function Portfolio({ onClose, onOpenChat, onOpenProject }: PortfolioProps) {
     return (
         <div
             className="
@@ -328,7 +260,7 @@ export default function Portfolio({ onClose, onOpenChat }: { onClose?: () => voi
                 {/* ── Projects ── */}
                 <section id="projects" className="mb-2">
                     <SectionHead>Projects</SectionHead>
-                    <ProjectList projects={PROJECTS} />
+                    <ProjectList onOpenProject={onOpenProject} />
                 </section>
             </div>
 

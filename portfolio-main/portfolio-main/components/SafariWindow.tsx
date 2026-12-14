@@ -1,15 +1,16 @@
 'use client';
 
 import { useState } from 'react';
-import { profile, projects } from '@/utils/profile';
+import { profile, projects, type Project } from '@/utils/profile';
 
 interface SafariWindowProps {
+  onOpenProject: (project: Project) => void;
   onClose?: () => void;
 }
 
 type TabType = 'start' | 'google' | 'google-results' | 'github' | 'linkedin' | 'external';
 
-export default function SafariWindow({ onClose }: SafariWindowProps) {
+export default function SafariWindow({ onClose, onOpenProject }: SafariWindowProps) {
   const [currentTab, setCurrentTab] = useState<TabType>('start');
   const [urlInput, setUrlInput] = useState('Safari Start Page');
   const [searchQuery, setSearchQuery] = useState('');
@@ -191,7 +192,7 @@ export default function SafariWindow({ onClose }: SafariWindowProps) {
                 <span className="text-xs text-white/60 group-hover:text-white transition-colors">LinkedIn</span>
               </div>
 
-              {/* Attendance Planner Link */}
+              {/* Let's Bunk bookmark */}
               <div
                 onClick={() => window.open('https://letsbunk.me/', '_blank')}
                 className="flex flex-col items-center gap-2 cursor-pointer group"
@@ -199,7 +200,7 @@ export default function SafariWindow({ onClose }: SafariWindowProps) {
                 <div className="w-14 h-14 rounded-2xl bg-orange-600 flex items-center justify-center shadow-lg transition-transform group-hover:scale-105">
                   <span className="text-white text-xs font-bold font-sans">75%</span>
                 </div>
-                <span className="text-xs text-white/60 group-hover:text-white transition-colors">Attendance Planner</span>
+                <span className="text-xs text-white/60 group-hover:text-white transition-colors">Let&apos;s Bunk</span>
               </div>
             </div>
 
@@ -260,7 +261,16 @@ export default function SafariWindow({ onClose }: SafariWindowProps) {
             <div className="flex gap-4 text-sky-400 text-sm mb-6"><a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="/files/resume.pdf" target="_blank" rel="noreferrer">Resume ↗</a></div>
             <h3 className="font-semibold mb-2">Education</h3><p className="text-sm text-white/60 mb-5">{profile.education}</p>
             <h3 className="font-semibold mb-2">Experience</h3><p className="text-sm text-white/60 mb-5">Volunteer Web Developer · Kalki Foundation · Sep – Dec 2025</p>
-            <h3 className="font-semibold mb-3">Selected projects</h3><div className="grid grid-cols-2 gap-3">{projects.map(project => <div key={project.id} className="border border-white/10 rounded-lg p-3"><h4 className="text-sm text-sky-400">{project.name}</h4><p className="text-xs text-white/60 mt-2">{project.description}</p>{project.live && <a className="inline-block text-xs text-sky-400 mt-2" href={project.live} target="_blank" rel="noreferrer">Visit project ↗</a>}</div>)}</div>
+            <h3 className="font-semibold mb-3">Selected projects</h3>
+            <div className="grid grid-cols-2 gap-3">
+              {projects.map(project => (
+                <button type="button" key={project.id} onClick={() => onOpenProject(project)} aria-haspopup="dialog"
+                  className="flex flex-col items-start text-left border border-white/10 rounded-lg p-3 cursor-pointer hover:bg-white/5">
+                  <span className="text-sm text-sky-400">{project.name} →</span>
+                  <span className="text-xs text-white/60 mt-2">{project.description}</span>
+                </button>
+              ))}
+            </div>
           </div>
         )}
 

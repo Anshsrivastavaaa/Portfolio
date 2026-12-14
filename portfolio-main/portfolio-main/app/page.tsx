@@ -12,18 +12,19 @@ import ContactCard from "@/components/Contactcard";
 import Gallery from '@/components/Gallery';
 import SafariWindow from '@/components/SafariWindow';
 import ChatWindow from '@/components/ChatWindow';
-import { Lacquer, Aubrey } from "next/font/google";
+import localFont from "next/font/local";
 import Portfolio from "@/components/Portfolio";
-import { projects } from "@/utils/profile";
+import ProjectDetails from "@/components/ProjectDetails";
+import { projects, type Project } from "@/utils/profile";
 import Draggable from 'react-draggable';
 
-const lacquer = Lacquer({
-  subsets: ["latin"],
+const lacquer = localFont({
+  src: "../public/fonts/lacquer-latin.woff2",
   weight: "400",
 });
 
-const aubrey = Aubrey({
-  subsets: ["latin"],
+const aubrey = localFont({
+  src: "../public/fonts/aubrey-latin.woff2",
   weight: "400",
 });
 
@@ -34,6 +35,7 @@ export default function Home() {
   const [isSafariOpen, setIsSafariOpen] = useState(false);
   const [isPortfolioOpen, setIsPortfolioOpen] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   return (
     <main className={styles.main}>
@@ -64,16 +66,19 @@ export default function Home() {
 
       <div className={`${styles.desktopArea} hidden md:flex`}>
         <div className={styles.iconGrid}>
-          {projects.map(project => <DraggableIcon key={project.id}><DesktopIcon label={project.name} onClick={() => { if ('live' in project && project.live) window.open(project.live, '_blank'); else setIsPortfolioOpen(true); }} /></DraggableIcon>)}
+          {projects.map(project => (
+            <DraggableIcon key={project.id}>
+              <DesktopIcon label={project.shortName ?? project.name} onClick={() => setSelectedProject(project)} />
+            </DraggableIcon>
+          ))}
+          <DraggableIcon>
+            <DesktopIcon label="Ansh Resume.pdf" iconPath="/images/pdf.png" onClick={() => window.open('/files/resume.pdf', '_blank')} />
+          </DraggableIcon>
         </div>
-        <div className={styles.iconGrid}><DraggableIcon><DesktopIcon label="Ansh Resume.pdf" iconPath="/images/pdf.png" onClick={() => window.open('/files/resume.pdf', '_blank')} /></DraggableIcon></div>
 
         <div className={styles.windowArea} style={{ position: 'relative' }}>
           {/* Welcome Text in background - slightly dims when a window is focused/open */}
-          <div style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 0,
+          <div className={styles.welcome} style={{
             opacity: (isTerminalOpen || isGalleryOpen || isContactOpen || isSafariOpen || isPortfolioOpen || isChatOpen) ? 0.25 : 1,
             transform: (isTerminalOpen || isGalleryOpen || isContactOpen || isSafariOpen || isPortfolioOpen || isChatOpen) ? 'scale(0.95)' : 'scale(1)',
             transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)'
@@ -106,23 +111,17 @@ export default function Home() {
           {/* Floating Safari Window */}
           {isSafariOpen && (
             <DraggableWindow zIndex={35}>
-              <SafariWindow onClose={() => setIsSafariOpen(false)} />
+              <SafariWindow onClose={() => setIsSafariOpen(false)} onOpenProject={setSelectedProject} />
             </DraggableWindow>
           )}
 
           {/* Floating Portfolio Window */}
           {isPortfolioOpen && (
             <DraggableWindow zIndex={60}>
-              <Portfolio onClose={() => setIsPortfolioOpen(false)} onOpenChat={() => setIsChatOpen(true)} />
+              <Portfolio onClose={() => setIsPortfolioOpen(false)} onOpenChat={() => setIsChatOpen(true)} onOpenProject={setSelectedProject} />
             </DraggableWindow>
           )}
 
-          {/* Floating Chat Window */}
-          {isChatOpen && (
-            <DraggableWindow zIndex={65}>
-              <ChatWindow onClose={() => setIsChatOpen(false)} />
-            </DraggableWindow>
-          )}
         </div>
       </div>
 
@@ -145,22 +144,41 @@ export default function Home() {
 
       {/* Mobile only standalone portfolio view */}
       <div className="md:hidden w-full h-[100dvh] absolute inset-0 z-[10000] bg-[#0a0a0f]">
-        <Portfolio onOpenChat={() => setIsChatOpen(true)} />
-        {isChatOpen && (
-          <div className="absolute inset-0 z-[10001] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <Portfolio onOpenChat={() => setIsChatOpen(true)} onOpenProject={setSelectedProject} />
+      </div>
+      {isChatOpen && (
+        <div className="fixed inset-0 z-[10001] bg-black/50 backdrop-blur-sm md:pointer-events-none md:bg-transparent md:backdrop-blur-none">
+          <div className="absolute inset-3 flex items-center justify-center md:top-[66px] md:bottom-[156px]">
             <ChatWindow onClose={() => setIsChatOpen(false)} />
           </div>
-        )}
-      </div>
+        </div>
+      )}
+      {selectedProject && (
+        <ProjectDetails project={selectedProject} onSelect={setSelectedProject} onClose={() => setSelectedProject(null)} />
+      )}
     </main>
   );
 }
 
 const DraggableIcon = ({ children }: { children: React.ReactNode }) => {
   const nodeRef = useRef(null);
+  const start = useRef({ x: 0, y: 0 });
+  const dragged = useRef(false);
   return (
-    <Draggable nodeRef={nodeRef}>
-      <div ref={nodeRef} style={{ display: 'inline-block' }}>
+    <Draggable
+      nodeRef={nodeRef}
+      allowMobileScroll
+      onStart={(_, { x, y }) => {
+        start.current = { x, y };
+        dragged.current = false;
+      }}
+      onDrag={(_, { x, y }) => {
+        if (Math.hypot(x - start.current.x, y - start.current.y) > 5) dragged.current = true;
+      }}
+    >
+      <div ref={nodeRef} onClickCapture={event => {
+        if (dragged.current && event.detail > 0) event.stopPropagation();
+      }}>
         {children}
       </div>
     </Draggable>
