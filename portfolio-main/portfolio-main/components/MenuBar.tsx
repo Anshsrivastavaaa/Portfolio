@@ -41,7 +41,9 @@ export default function MenuBar({ onOpenPortfolio, onOpenContact }: MenuBarProps
         <span className={styles.appleLogo}>
           <Image src="/images/logo.svg" alt="Apple" width={19} height={19} />
         </span>
-        <span className={styles.brand}><h4>Ansh&apos;s Portfolio</h4></span>
+        <button type="button" className={styles.brand} onClick={onOpenPortfolio}>
+          Ansh&apos;s Portfolio
+        </button>
         <span className={styles.menuItem} onClick={onOpenPortfolio}>Projects</span>
         <span className={styles.menuItem} onClick={onOpenContact}>Contact</span>
         <span className={styles.menuItem} onClick={() => window.open('/files/resume.pdf', '_blank')}>Resume</span>
