@@ -2,8 +2,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100px;
+  width: 140px;
   cursor: pointer;
+  touch-action: none;
+  user-select: none;
   padding: 8px;
   border-radius: 8px;
   margin-bottom: 16px;
@@ -15,8 +17,8 @@
 }
 
 .iconWrapper {
-  width: 70px;
-  height: 70px;
+  width: 96px;
+  height: 96px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -25,13 +27,15 @@
 }
 
 .iconImage {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 
 .label {
   color: white;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
-  font-size: 13px;
+  font-size: 17px;
   text-align: center;
   font-weight: 500;
   line-height: 1.2;
@@ -45,17 +49,16 @@
   background-color: rgba(0, 100, 255, 0.8);
 }
 
-@media (max-width: 768px) {
+@media (max-height: 720px) {
   .iconContainer {
-    width: 70px;
     padding: 4px;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
   }
   .iconWrapper {
-    width: 50px;
-    height: 50px;
+    width: clamp(48px, 11vh, 78px);
+    height: clamp(48px, 11vh, 78px);
   }
   .label {
-    font-size: 11px;
+    font-size: 15px;
   }
 }
