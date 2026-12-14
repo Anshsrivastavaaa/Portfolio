@@ -46,4 +46,4 @@ next-env.d.ts
 !.env.example
 /.pdf-python/
 /.pdf-tools/
-/portfolio-main/portfolio-main/.next/
+/portfolio-main/**/.next/
