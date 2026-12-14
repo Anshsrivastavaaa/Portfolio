@@ -39,7 +39,7 @@ export default function Dock({
             <div
               className={styles.dockItem}
               title={item.name}
-              style={item.name === 'Ask Me' ? { width: 'auto', padding: '0 12px', gap: '8px' } : {}}
+              style={item.name === 'Ask Me' ? { width: 'auto', padding: '0 15px', gap: '10px' } : {}}
               onClick={() => {
                 if (item.name === 'Finder' && onOpenFinder) onOpenFinder();
                 if (item.name === 'Terminal' && onOpenTerminal) onOpenTerminal();
@@ -49,9 +49,9 @@ export default function Dock({
                 if (item.name === 'Ask Me' && onOpenChat) onOpenChat();
               }}
             >
-              <Image src={item.icon} alt={item.name} width={item.name === 'Ask AI' ? 24 : 40} height={item.name === 'Ask AI' ? 24 : 40} className={styles.iconImage} style={item.name === 'Ask AI' ? { width: '24px', height: '24px' } : {}} />
+              <Image src={item.icon} alt={item.name} width={50} height={50} className={styles.iconImage} />
               {item.name === 'Ask Me' && (
-                <span style={{ color: '#1a1a1a', fontWeight: 600, fontSize: '13px', whiteSpace: 'nowrap', paddingRight: '4px' }}>
+                <span style={{ color: '#1a1a1a', fontWeight: 600, fontSize: '17px', whiteSpace: 'nowrap', paddingRight: '4px' }}>
                   Ask Me
                 </span>
               )}
