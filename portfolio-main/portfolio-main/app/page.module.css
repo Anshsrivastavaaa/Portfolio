@@ -12,7 +12,7 @@
 
 .desktopArea {
   position: absolute;
-  top: 28px; /* Below menu bar */
+  top: 58px; /* Below menu bar */
   left: 0;
   right: 0;
   bottom: 0;
@@ -21,10 +21,33 @@
 }
 
 .iconGrid {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  width: 150px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(4, max-content);
+  grid-auto-columns: 188px;
+  align-content: start;
+  place-items: start;
+  row-gap: 20px;
+  flex-shrink: 0;
+}
+
+@media (max-height: 865px), (max-width: 1100px) {
+  .iconGrid {
+    grid-template-rows: repeat(3, max-content);
+    row-gap: 4px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .iconGrid {
+    grid-auto-columns: 144px;
+  }
+  .desktopArea .windowArea {
+    padding-right: 0;
+  }
+  .desktopArea .welcome {
+    --icon-clearance: 320px;
+  }
 }
 
 .windowArea {
@@ -32,36 +55,36 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding-right: 150px; /* Offset to center it nicely visually */
+  padding-right: 150px;
   padding-bottom: 50px; /* Offset for dock */
 }
 
+.welcome {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: max-content;
+  text-align: center;
+  /* Leave room for the second icon column on narrow desktops. */
+  font-size: clamp(2rem, (100vw - 2 * var(--icon-clearance, 360px)) / 4.25, 7.75rem);
+}
+
 .welcomeTextSmall {
-  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-size: min(3vw, 0.4em, 2.25rem);
   margin: 0;
   white-space: nowrap;
 }
 
 .welcomeTextLarge {
-  font-size: clamp(3rem, 12vw, 7rem);
+  font-size: min(9vw, 1em);
   margin: -20px 0 0 0;
   padding: 0;
   white-space: nowrap;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .desktopArea {
-    flex-direction: column;
-    padding: 10px;
-  }
-  .iconGrid {
-    width: 100%;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .windowArea {
-    padding-right: 0;
-    padding-bottom: 100px;
+    display: none;
   }
 }
